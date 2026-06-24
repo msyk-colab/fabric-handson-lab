@@ -23,7 +23,7 @@
 |----------------------|---------------------|
 | `skills-for-fabric` プラグイン | **`fabric` MCP**（`@microsoft/fabric-mcp`）+ Bash の `az` / `curl` / REST |
 | Lakehouse / OneLake 操作 | `fabric` MCP の `onelake_*`（list/upload/download/tables 等） |
-| Warehouse の T-SQL（`sqlcmd`） | `fabric` MCP `datafactory_execute-query`（sqlcmd 未導入でも可） |
+| Warehouse の T-SQL（`sqlcmd`） | **DataFactory パイプラインの Script アクティビティを REST で実行**（サーバ側実行で TDS 遮断を回避）。※ `datafactory_execute-query` は Dataflow への M 式用で **T-SQL には使えない** |
 | セマンティックモデル / TMDL | **`powerbi-modeling` MCP**（table/measure/relationship/dax 等）/ Bash で REST デプロイ |
 | `powerbi-report-authoring` スキル（Lab 06） | 相当スキルが無いため **PBIR を手生成 + REST `/reports` で公開**（最も手間） |
 | Data Agent（Lab 07） | Livy / Fabric ノートブック経由で `fabric-data-agent-sdk` を実行（手順は教材と同じ） |
@@ -75,7 +75,7 @@ MCP が使えるか不明なときは、教材の「🔍 裏側で実行され�
 | 01 サインイン・WS接続 | ✅ | Bash `az login` → `fabric` MCP `onelake_list_workspaces` で確認 |
 | 02 Lakehouse 取り込み・変換 | ✅ | `fabric` MCP `onelake_*` でアップロード/一覧。変換は Livy(PySpark) を REST で実行 |
 | 03 ショートカット | ✅ | Fabric REST `POST .../shortcuts`（共有接続 ID 使用）。MCP / Bash どちらでも |
-| 04 Warehouse Dim/Fact | ✅ | `datafactory_execute-query` で T-SQL 実行（sqlcmd 不要） |
+| 04 Warehouse Dim/Fact | ✅ | **DataFactory パイプラインの Script アクティビティを REST で実行**して T-SQL を流す（社内NWは TDS 1433+Redirect 11000-11999 が遮断のため sqlcmd/pyodbc 不可、サーバ側実行で回避）。`datafactory_execute-query` は Dataflow の M 式用で T-SQL 不可。手順: `POST /workspaces/{WS}/items`（type=DataPipeline, Script アクティビティの linkedService に type=DataWarehouse をインライン）→ `POST .../jobs/instances?jobType=Pipeline` 実行 → ポーリング |
 | 05 セマンティックモデル | ✅ | `powerbi-modeling` MCP、または TMDL を生成し REST `/semanticModels` でデプロイ |
 | 06 Power BI レポート | △ | PBIR を手で組み立て REST `/reports` で公開。KPI はカードでなくマトリックス推奨 |
 | 07 Data Agent | ✅ | Livy/ノートブックで `fabric-data-agent-sdk`（教材 7 章どおり） |
