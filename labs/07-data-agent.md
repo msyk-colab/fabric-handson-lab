@@ -56,7 +56,7 @@ DataAgent: taxi_ride_agent
 > taxi_ride_agent に次の指示（instructions）を設定して：
 > - 対象は NYC グリーンタクシー 2026年4月・約 37,948 トリップ
 > - メジャー [# Trips] / [Total Amount](USD) / [Avg Trip Distance] を優先して使う
-> - 時系列は fact_greentrip_dates の pickup_month / pickup_hour と [Avg Fare] / [# Trips (Dates)]
+> - 時系列は fact_greentrip_dates の pickup_month / pickup_hour と [Avg Fare] / [総乗車件数]
 > - 集計に使える結合済みディメンション: VendorID, RatecodeID, TripType,
 >   taxiZoneLookup（Borough = 乗車地）
 > - dimension_PaymentType は fact と未結合なので、支払方法で集計しない
@@ -124,7 +124,7 @@ ORDER BY [Trips] DESC
 EVALUATE
 SUMMARIZECOLUMNS(
     fact_greentrip_dates[pickup_month],
-    "Trips", [# Trips (Dates)],
+    "Trips", [総乗車件数],
     "Avg Fare", [Avg Fare]
 )
 ORDER BY fact_greentrip_dates[pickup_month]
@@ -162,7 +162,7 @@ ORDER BY fact_greentrip_dates[pickup_month]
 
 ```text
 There were about 37,948 NYC green taxi trips in total for April 2026,
-with total revenue of about $931,663.
+with total revenue of about $687,603.
 ```
 
 > 📌 セマンティックモデルに実際にクエリした **接地（grounded）回答**が返れば成功です 🎉
