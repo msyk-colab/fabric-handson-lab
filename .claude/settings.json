@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(az account show:*)",
+      "Bash(az account get-access-token:*)",
+      "Bash(az version)",
+      "Bash(az rest --method get:*)",
+      "Bash(node --version)",
+      "Bash(npm --version)",
+      "Bash(python --version)",
+      "Bash(python3 --version)",
+      "Bash(git fetch:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git branch:*)",
+      "Bash(git remote -v)",
+      "mcp__fabric__onelake_list_workspaces",
+      "mcp__fabric__onelake_list_items",
+      "mcp__fabric__onelake_list_items_dfs",
+      "mcp__fabric__onelake_list_files",
+      "mcp__fabric__onelake_list_tables",
+      "mcp__fabric__onelake_get_table",
+      "mcp__fabric__onelake_list_table_namespaces",
+      "mcp__fabric__datafactory_list-pipelines",
+      "mcp__fabric__datafactory_list-dataflows",
+      "mcp__fabric__datafactory_get-pipeline",
+      "mcp__fabric__docs_best-practices",
+      "mcp__fabric__docs_api-examples",
+      "mcp__fabric__docs_item-definitions",
+      "mcp__fabric__docs_platform-api-spec",
+      "mcp__fabric__docs_workload-api-spec",
+      "mcp__fabric__docs_workloads"
+    ],
+    "deny": [
+      "Bash(git push:* upstream:*)",
+      "Bash(git push upstream:*)"
+    ],
+    "ask": []
+  }
+}
